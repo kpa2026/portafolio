@@ -341,7 +341,7 @@ main>section{position:relative;z-index:2;background:#fff}
 .blk{display:block;width:100%;position:relative;overflow:hidden;background:#e8e8e9}
 button.blk{cursor:zoom-in}
 .blk img{display:block;width:100%;height:auto}
-.blk.soft{background:#FAF6EE}
+.blk.soft{background:#FAF6EE;display:flex;justify-content:center;padding:clamp(24px,4vw,56px) var(--pad)}.blk.soft+.blk.soft{padding-top:0}.blk.soft img{width:100%;max-width:var(--w,760px)}
 .blk.cov img{aspect-ratio:16/9;object-fit:cover;max-height:80svh}
 .blk.phb .ph{min-height:clamp(240px,40vw,560px)}
 .blk.phb.tall .ph{min-height:clamp(300px,50vw,720px)}
@@ -1873,7 +1873,7 @@ function renderCase(){
       <div>${c.ig}<b><a href="https://www.instagram.com/hi_holibrands" target="_blank" rel="noopener">@hi_holibrands</a></b></div>
     </div>
   </header>
-  <div class="stack"><div class="blk cov"><img src="hb/cover.jpg" alt="Holibrands"/></div></div>
+  <div class="stack"><div class="blk cov"><img src="hb/cover-in.jpg" alt="Holibrands"/></div></div>
   ${txt(c.s1.n,c.s1.h,`<ul>${c.s1.items.map(i=>`<li><b>${i[0]}.</b> ${i[1]}</li>`).join('')}</ul><p class="cap">${c.s1.cap}</p>`)}
   ${imgs([1,2,3,4])}
   ${txt(c.s2.n,c.s2.h,`<p>${c.s2.p}</p><p class="cap">${c.s2.prim}</p>${sw(c.s2.cols)}<p class="cap">${c.s2.sec}</p>${sw(c.s2.cols2)}`)}
@@ -1884,9 +1884,9 @@ function renderCase(){
   ${devShow({dir:'hb',sc:HB_SC,site:'holibrands.com',tab:true,style:'--vbg:linear-gradient(180deg,#f2faf3,#d9efdd);--va:#2f8c43;--vg:rgba(85,175,100,.45);--lap-ar:1568/779;--ph-ar:796/1512'})}
   ${txt('',c.ch.h,`<p>${c.ch.p}</p>`)}
   <div class="stack">
-    <button class="blk soft" data-biny="0" aria-label="Biny"><img loading="lazy" src="hb/biny-turn.jpg" alt="Biny: ${c.ch.turn.join(' · ')}"/></button>
-    <button class="blk soft" data-biny="0" aria-label="${c.ch.exp}"><img loading="lazy" src="hb/biny-exp.jpg" alt="${c.ch.exp}"/></button>
-    <button class="blk soft" data-biny="0" aria-label="${c.ch.accH}"><img loading="lazy" src="hb/biny-det.jpg" alt="${c.ch.accH}"/></button>
+    <button class="blk soft" data-biny="0" aria-label="Biny"><img loading="lazy" style="--w:760px" src="hb/biny-turn.jpg" alt="Biny: ${c.ch.turn.join(' · ')}"/></button>
+    <button class="blk soft" data-biny="0" aria-label="${c.ch.exp}"><img loading="lazy" style="--w:400px" src="hb/biny-exp.jpg" alt="${c.ch.exp}"/></button>
+    <button class="blk soft" data-biny="0" aria-label="${c.ch.accH}"><img loading="lazy" style="--w:360px" src="hb/biny-det.jpg" alt="${c.ch.accH}"/></button>
   </div>
   <p class="ctxt cap-c">${c.ch.acc.join(' · ')}</p>
   ${txt('',c.rl.h,`<p>${c.rl.p}</p>`)}
