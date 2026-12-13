@@ -500,6 +500,11 @@ button.blk{cursor:zoom-in}
 .evo-ka button:hover img{transform:scale(1.05)}
 @media (max-width:820px){.evo-ka{grid-template-columns:repeat(2,minmax(0,1fr))}.evo-ka button:last-child{grid-column:1/-1;aspect-ratio:16/10}}
 .evo-s01{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.evo-gn{max-width:1320px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+.evo-gn button{display:block;aspect-ratio:2/3;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#0a1428;box-shadow:0 0 0 1px rgba(120,170,255,.18)}
+.evo-gn img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.evo-gn button:hover img{transform:scale(1.04)}
+@media (max-width:820px){.evo-gn{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .s01-fig{position:relative;display:block;width:100%;height:clamp(560px,92vh,980px);cursor:zoom-in;overflow:hidden;border-radius:18px;background:radial-gradient(120% 80% at 50% 100%,#0b1b3d 0%,#060e22 55%,#050b18 100%);box-shadow:0 0 0 1px rgba(120,170,255,.14)}
 .s01-no{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-size:clamp(280px,46vw,720px);font-weight:800;letter-spacing:-.08em;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(95,200,255,.22);pointer-events:none;user-select:none}
 .s01-glow{position:absolute;left:50%;bottom:-8%;width:70%;height:55%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(70,150,255,.38),rgba(70,150,255,0));filter:blur(20px)}
@@ -839,7 +844,7 @@ en:{
  disc:[
   {k:'Art Direction',w:['Art','Direction'],t:'Defining the visual and conceptual language of a brand and leading collaborative teams from strategy to execution.',cv:'product',s:[['Brands directed','5'],['Sectors','Biopharma · Wellness'],['Role','Art Director']]},
   {k:'Brand Identity',w:['Brand','Identity'],t:'Identities built from scratch: logo, typography, color, characters and tone, designed to scale across print, digital and motion.',cv:'holibrands',s:[['Deliverables','Logo · Brand book · Packaging'],['Social & email','50+ pieces / month'],['Systems','Characters · Patterns']]},
-  {k:'Motion & AI',w:['Motion','& AI'],t:'2D/3D animation and stop-motion, accelerated with generative AI for storyboards and assets, without lowering the bar.',cv:'motion',s:[['Tools','After Effects · Illustrator'],['AI','Claude · Gemini · ChatGPT · DALL-E'],['Concept time','−40%']]},
+  {k:'Motion & AI',w:['Motion','& AI'],t:'2D/3D animation and stop-motion, accelerated with generative AI for storyboards and assets, without lowering the bar.',cv:'motion',s:[['Tools','After Effects · Illustrator'],['AI','Claude · Gemini · ChatGPT'],['Concept time','−40%']]},
   {k:'UI/UX & E-Learning',w:['UI/UX','E-Learning'],t:'Figma prototypes and component systems handed off to developers, plus Moodle learning modules built end to end.',cv:'elearning',s:[['Tools','Figma · Moodle'],['Workflow','Agile · GitHub · Vercel'],['Output','Prototypes · Learning modules']]}
  ],
  w_h:['Brand work that','<em>moves people.</em>'],w_p:'A selection across identity, motion, illustration and digital experiences. Click any piece to open it.',
@@ -871,7 +876,7 @@ es:{
  disc:[
   {k:'Dirección de Arte',w:['Dirección','de Arte'],t:'Defino el lenguaje visual y conceptual de una marca y lidero equipos colaborativos de la estrategia a la ejecución.',cv:'product',s:[['Marcas dirigidas','5'],['Sectores','Biofarma · Wellness'],['Rol','Director de Arte']]},
   {k:'Identidad de Marca',w:['Identidad','de Marca'],t:'Identidades desde cero: logo, tipografía, color, personajes y tono, pensadas para escalar en impresión, digital y motion.',cv:'holibrands',s:[['Entregables','Logo · Brand book · Empaque'],['Redes y email','50+ piezas / mes'],['Sistemas','Personajes · Patrones']]},
-  {k:'Motion e IA',w:['Motion','e IA'],t:'Animación 2D/3D y stop-motion, acelerada con IA generativa en storyboards y assets, sin bajar el nivel.',cv:'motion',s:[['Herramientas','After Effects · Illustrator'],['IA','Claude · Gemini · ChatGPT · DALL-E'],['Tiempo de concepto','−40%']]},
+  {k:'Motion e IA',w:['Motion','e IA'],t:'Animación 2D/3D y stop-motion, acelerada con IA generativa en storyboards y assets, sin bajar el nivel.',cv:'motion',s:[['Herramientas','After Effects · Illustrator'],['IA','Claude · Gemini · ChatGPT'],['Tiempo de concepto','−40%']]},
   {k:'UI/UX y E-Learning',w:['UI/UX','E-Learning'],t:'Prototipos en Figma y sistemas de componentes listos para desarrollo, más módulos de formación en Moodle de principio a fin.',cv:'elearning',s:[['Herramientas','Figma · Moodle'],['Flujo','Ágil · GitHub · Vercel'],['Entrega','Prototipos · Módulos de formación']]}
  ],
  w_h:['Trabajo que','<em>mueve personas.</em>'],w_p:'Una selección de identidad, motion, ilustración y experiencias digitales. Haz clic en cualquier pieza para abrirla.',
@@ -1782,9 +1787,10 @@ const EVO={
   s1:{n:'01',h:'The story',p:'A being wakes with no memory in a world he cannot read, carrying a secret: he holds a universe that should not exist there. Two books share the same cycle. Noah happens when too much was known; EVO, when almost nothing is remembered.'},
   s2:{n:'02',h:'The identity',p:'A liquid-glass wordmark, a figure drawn as a constellation and a cube that holds the cosmos.'},
   sj:{n:'03',h:'Subject 01',p:'No name yet. The first character of the universe, still in development.',views:['Front','3/4 front','Side','3/4 back','Back'],faces:['Neutral','Focused','Curious','Confident','Resolute'],fl:'Facial studies',dl:'Details'},
-  s3:{n:'05',h:'The website',p:'An immersive site where scrolling is the transition.'},
+  s3:{n:'06',h:'The website',p:'An immersive site where scrolling is the transition.'},
   books:[['Book I','Noah','The Corrupted Genius','What happens when the only man capable of saving the world begins to hate it?'],['Book II','EVO','The Amnesiac Ark','What happens when the last refuge of a civilization doesn’t remember what it’s supposed to do with it?']],
-  mo:{n:'04',h:'Animated shorts',p:'The first pieces of the universe, still in progress.'},
+  gn:{n:'04',h:'Graphic novel · first draft',p:'The origin story, “The Origin / The Seed”, as a nine-page graphic novel in four chapters. A working draft: the story was developed with Gemini and the images were generated with ChatGPT as a visual guide. The final illustration is still to come. Selected pages shown.'},
+  mo:{n:'05',h:'Animated shorts',p:'The first pieces of the universe, still in progress.'},
   clips:['Intro','Intro · Noah','The cube','Descent','The cube becomes a structure','Sphere into figure'],
   walk:'Site walkthrough',live:'Explore the live site',close:'Close site',back:'Back to work'},
  es:{kick:'Proyecto personal · En proceso',t:'EVO Universe',full:'EVO Universe',
@@ -1794,15 +1800,16 @@ const EVO={
   s1:{n:'01',h:'La historia',p:'Un ser despierta sin memoria en un mundo que no puede leer, y carga un secreto: contiene un universo que no debería existir allí. Dos libros comparten el mismo ciclo. Noah ocurre cuando se sabía demasiado; EVO, cuando casi nada se recuerda.'},
   s2:{n:'02',h:'La identidad',p:'Un logotipo en vidrio líquido, una figura dibujada como constelación y un cubo que contiene el cosmos.'},
   sj:{n:'03',h:'Sujeto 01',p:'Todavía sin nombre. El primer personaje del universo, aún en desarrollo.',views:['Frente','3/4 frente','Perfil','3/4 espalda','Espalda'],faces:['Neutral','Concentrada','Curiosa','Segura','Decidida'],fl:'Estudios de rostro',dl:'Detalles'},
-  s3:{n:'05',h:'El sitio web',p:'Un sitio inmersivo donde el scroll es la transición.'},
+  s3:{n:'06',h:'El sitio web',p:'Un sitio inmersivo donde el scroll es la transición.'},
   books:[['Libro I','Noah','The Corrupted Genius','¿Qué pasa cuando el único hombre capaz de salvar el mundo empieza a odiarlo?'],['Libro II','EVO','The Amnesiac Ark','¿Qué pasa cuando el último refugio de una civilización no recuerda qué debe hacer con él?']],
-  mo:{n:'04',h:'Cortos animados',p:'Las primeras piezas del universo, todavía en proceso.'},
+  gn:{n:'04',h:'Novela gráfica · primer borrador',p:'La historia de origen, “The Origin / The Seed”, como novela gráfica de nueve páginas en cuatro capítulos. Es un borrador de trabajo: la historia se desarrolló con Gemini y las imágenes se generaron con ChatGPT como guía visual. La ilustración final está por venir. Se muestran páginas seleccionadas.'},
+  mo:{n:'05',h:'Cortos animados',p:'Las primeras piezas del universo, todavía en proceso.'},
   clips:['Intro','Intro · Noah','El cubo','Descenso','El cubo se vuelve estructura','Esfera a figura'],
   walk:'Recorrido del sitio',live:'Explorar el sitio en vivo',close:'Cerrar sitio',back:'Volver a trabajos'}
 };
 function renderEvo(){
   const c=EVO[lang];
-  lbList=['hero','intro','disolvencia','vidrio','figura','logo','t1','t2','t3','ka/k1','ka/k2','ka/k3','ka/k4','ka/k5','s01/subject','s01/d1','s01/d2','s01/d3','s01/d4','s01/d5','s01/d6','st0','st1','st2','galeria'].map(n=>({src:'evo/'+n+(n==='s01/subject'?'.webp':'.jpg'),cap:'EVO Universe'}));
+  lbList=['hero','intro','disolvencia','vidrio','figura','logo','t1','t2','t3','ka/k1','ka/k2','ka/k3','ka/k4','ka/k5','s01/subject','s01/d1','s01/d2','s01/d3','s01/d4','s01/d5','s01/d6','gn/p1','gn/p2','gn/p4','gn/p6','st0','st1','st2','galeria'].map(n=>({src:'evo/'+n+(n==='s01/subject'?'.webp':'.jpg'),cap:'EVO Universe'}));
   const im=n=>{const i=lbList.findIndex(x=>x.src==='evo/'+n+'.jpg');return `<button class="blk" data-lb="${i}" aria-label="EVO Universe"><img loading="lazy" src="evo/${n}.jpg" alt=""/></button>`};
   const txt=(n,h,inner)=>`<section class="ctxt"><div class="ctxt-in"><span class="n">${n||''}</span><h4>${h}</h4><div class="ctxt-b">${inner}</div></div></section>`;
   $('#c-x').setAttribute('aria-label',lang==='en'?'Close':'Cerrar');
@@ -1822,6 +1829,8 @@ function renderEvo(){
   <div class="evo-s01 s01-line"><div class="s01-lineup" role="group" aria-label="${c.sj.h}">${['front','f34','side','b34','back'].map((k,i)=>`<figure class="s01-v s01-v-${k}" style="flex-grow:${[227,196,147,194,220][i]}"><span class="s01-sh" aria-hidden="true"></span><img loading="lazy" decoding="async" src="evo/s01/${k}.webp" alt="${c.sj.views[i]}"/><figcaption>${c.sj.views[i]}</figcaption></figure>`).join('')}</div></div>
   <div class="evo-s01 s01-faces"><h5 class="s01-lbl">${c.sj.fl}</h5><div class="s01-fr">${['neutral','focused','curious','confident','resolute'].map((k,i)=>`<figure><img loading="lazy" decoding="async" src="evo/s01/face-${k}.webp" alt="${c.sj.faces[i]}"/><figcaption>${c.sj.faces[i]}</figcaption></figure>`).join('')}</div></div>
   <div class="evo-s01 s01-det"><h5 class="s01-lbl">${c.sj.dl}</h5><div class="s01-dg">${['d1','d2','d3','d4','d5','d6'].map(k=>{const j=lbList.findIndex(x=>x.src==='evo/s01/'+k+'.jpg');return `<button data-lb="${j}" aria-label="${c.sj.dl}"><img loading="lazy" decoding="async" src="evo/s01/${k}.jpg" alt=""/></button>`}).join('')}</div></div>
+  ${txt(c.gn.n,c.gn.h,`<p>${c.gn.p}</p>`)}
+  <div class="evo-gn">${['p1','p2','p4','p6'].map(k=>{const i=lbList.findIndex(x=>x.src==='evo/gn/'+k+'.jpg');return `<button data-lb="${i}" aria-label="${c.gn.h}"><img loading="lazy" decoding="async" src="evo/gn/${k}.jpg" alt="${c.gn.h}"/></button>`}).join('')}</div>
   ${txt(c.mo.n,c.mo.h,`<p>${c.mo.p}</p>`)}
   <div class="evo-mo">${c.clips.map((t,i)=>`<figure><button class="evo-v" data-vid="${i+1}" aria-label="${t}"><video muted loop playsinline preload="none" poster="evo/gv/v${i+1}.jpg" data-src="evo/gv/v${i+1}.mp4"></video></button><figcaption><b>0${i+1}</b>${t}</figcaption></figure>`).join('')}</div>
   ${txt(c.s3.n,c.s3.h,`<p>${c.s3.p}</p><p style="margin-top:24px"><button class="evo-live" id="evo-live">${c.live} ↗</button></p>`)}
