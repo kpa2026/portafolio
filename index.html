@@ -2,6 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
+<script>
+/* Respaldo: si GitHub Pages entrega un archivo vacío, se carga desde jsDelivr */
+(function(){var CDN='https://cdn.jsdelivr.net/gh/kpa2026/portafolio@main/';
+function rel(u){return !!u&&!/^(https?:|data:|blob:|\/\/)/i.test(u)}
+function path(u){return u.replace(/^\.?\//,'').split('?')[0]}
+document.addEventListener('error',function(e){var t=e.target;if(!t||!t.tagName||t.dataset&&t.dataset.cdn)return;
+ if(t.tagName==='IMG'){var src=t.getAttribute('src');if(!rel(src))return;t.dataset.cdn='1';
+  var p=t.parentNode;if(p&&p.tagName==='PICTURE'){[].slice.call(p.querySelectorAll('source')).forEach(function(x){x.remove()})}
+  t.src=CDN+path(src)}
+ else if(t.tagName==='VIDEO'){var vs=t.getAttribute('src');if(!rel(vs))return;t.dataset.cdn='1';t.src=CDN+path(vs);t.load()}
+},true);
+window.__cdnPoster=function(v){var po=v.getAttribute('poster');if(!rel(po))return;var im=new Image();im.onerror=function(){v.poster=CDN+path(po)};im.src=po};
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="color-scheme" content="light"/>
 <title>Kpa.: Art Director & Visual Designer</title>
@@ -1842,6 +1856,7 @@ function renderEvo(){
   const vs=$$('.evo-v video',caseEl);
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})}else v.pause()}),{threshold:.35});vs.forEach(v=>io.observe(v))}
   else vs.forEach(v=>{v.src=v.dataset.src});
+  $$('.evo-mo video',caseEl).forEach(v=>window.__cdnPoster&&window.__cdnPoster(v));
   $$('.evo-v',caseEl).forEach(b=>b.onclick=()=>{const n=b.dataset.vid;let o=$('#evo-vid');if(o)o.remove();o=document.createElement('div');o.id='evo-vid';o.innerHTML=`<button class="evo-x" aria-label="Close">✕</button><video src="evo/gv/v${n}.mp4" poster="evo/gv/v${n}.jpg" controls autoplay loop playsinline></video>`;document.body.appendChild(o);const cl=()=>o.remove();o.querySelector('.evo-x').onclick=cl;o.onclick=e=>{if(e.target===o)cl()}});
 }
 const caseEl=$('#case'),caseBox=$('#c-box');
