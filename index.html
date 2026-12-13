@@ -1094,7 +1094,7 @@ function loop(){
 }
 
 if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{if(scrollY>innerHeight)return;tpx=e.clientX/innerWidth-.5;tpy=e.clientY/innerHeight-.5},{passive:true});
-{const pc=document.getElementById('pp-evo');if(pc){const im=pc.querySelector('.pp-bg');if(!reduce&&matchMedia('(pointer:fine)').matches){pc.addEventListener('pointermove',e=>{const r=pc.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.transform=`scale(1.08) translate3d(${x*-18}px,${y*-12}px,0)`});pc.addEventListener('pointerleave',()=>{im.style.transform=''})}}}
+{const pc=document.getElementById('pp-evo');if(pc){pc.setAttribute('role','button');pc.tabIndex=0;pc.style.cursor='pointer';pc.addEventListener('click',()=>openCase('evo'));pc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCase('evo')}});const im=pc.querySelector('.pp-bg');if(!reduce&&matchMedia('(pointer:fine)').matches){pc.addEventListener('pointermove',e=>{const r=pc.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.transform=`scale(1.08) translate3d(${x*-18}px,${y*-12}px,0)`});pc.addEventListener('pointerleave',()=>{im.style.transform=''})}}}
 /* ═════════ MODAL ═════════ */
 
 /* ═════════ CASE STUDY: HOLIBRANDS ═════════ */
